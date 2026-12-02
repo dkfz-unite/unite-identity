@@ -6,7 +6,7 @@ namespace Unite.Identity.Web.Helpers;
 
 public class TokenHelper
 {
-    private const int TOKEN_EXPIRY_MINUTES = 15;
+    public const int TOKEN_EXPIRY_MINUTES = 15;
 
     private static readonly JwtSecurityTokenHandler _tokenHandler = new();
 

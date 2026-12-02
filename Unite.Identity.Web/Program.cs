@@ -9,9 +9,9 @@ builder.Logging.ClearProviders();
 
 builder.Logging.AddConsole();
 
-builder.Services.AddControllers();
-
 builder.Services.AddServices();
+builder.Services.AddMcpAuthorizationServer();
+builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
 
 builder.Services.AddAuthentication(options => options.AddJwtAuthenticationOptions())
                 .AddJwtBearer(options => options.AddJwtBearerOptions());
@@ -29,6 +29,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+app.UseMcpPublicAddress();
 app.UseHsts();
 
 app.UseAuthentication();

@@ -64,7 +64,7 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 ### Authentication flow
 
 - `api/realm/{default|ldap}/login` checks credentials, creates a session
-  (30 days, `IdentityController.SESSION_EXPIRY_DAYS`), sets the session cookie
+  (30 days, `SessionService.LifetimeDays`), sets the session cookie
   and returns a JWT (15 minutes, `TokenHelper`).
 - `api/realm/{provider}/token?email=` returns a new JWT for a valid session
   cookie, rotates the session key and updates the user's `LastActive`, which
@@ -114,7 +114,7 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 
 ### Shared libraries
 
-`Unite.Identity.Data` 4.3.0, `Unite.Data.Context` 12.10.20 (latest 12.10.33),
+`Unite.Identity.Data` 4.3.1, `Unite.Data.Context` 12.11.0,
 `Unite.Cache` 1.3.0, `Unite.Essentials` 1.6.0 (`Unite.Post`).
 
 ### CI
