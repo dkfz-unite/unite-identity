@@ -8,6 +8,7 @@ namespace Unite.Identity.Web.Helpers;
 public class ClaimsHelper
 {
     public const string PermissionClaimType = "permission";
+    public const string RootRole = "Root";
 
     public static ClaimsIdentity GetIdentity(User user)
     {
@@ -21,7 +22,7 @@ public class ClaimsHelper
 
         if (user.IsRoot)
         {
-            claims.Add(new Claim(ClaimTypes.Role, "Root"));
+            claims.Add(new Claim(ClaimTypes.Role, RootRole));
         }
 
         if (user.UserPermissions != null)

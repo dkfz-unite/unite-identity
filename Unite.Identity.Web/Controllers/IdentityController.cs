@@ -11,8 +11,6 @@ namespace Unite.Identity.Web.Controllers;
 
 public abstract class IdentityController<TIdentityService> : Controller where TIdentityService : IIdentityService
 {
-    public const int SESSION_EXPIRY_DAYS = 30;
-
     protected readonly ApiOptions _apiOptions;
     protected readonly UserService _userService;
     protected readonly ProviderService _providerService;
@@ -56,7 +54,7 @@ public abstract class IdentityController<TIdentityService> : Controller where TI
 
         var identity = ClaimsHelper.GetIdentity(user);
 
-        var userSession = _sessionService.Add(user.Id, client, DateTime.UtcNow.AddDays(SESSION_EXPIRY_DAYS));
+        var userSession = _sessionService.Add(user.Id, client, DateTime.UtcNow.AddDays(SessionService.LifetimeDays));
 
         CookieHelper.SetSessionCookie(Response, userSession.Session, userSession.Expires);
 

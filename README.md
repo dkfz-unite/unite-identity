@@ -42,6 +42,8 @@ remains to be fully verified.
 
 Identity service is written in ASP.NET (.NET 8).
 
+For delegated access, see [Connect an MCP client to UNITE Search](Docs/mcp.md).
+
 ## Dependencies
 - [SQL](https://github.com/dkfz-unite/unite-env/tree/main/programs/postgresql) - SQL server with domain data and user identity data.
 - [MongoDB](https://github.com/dkfz-unite/unite-env/tree/main/programs/mongodb) - saved user data accessed during account cleanup.
