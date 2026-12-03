@@ -114,7 +114,7 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 
 ### Shared libraries
 
-`Unite.Identity.Data` 4.3.1, `Unite.Data.Context` 12.11.0,
+`Unite.Identity.Data` 4.4.0, `Unite.Data.Context` 12.11.0,
 `Unite.Cache` 1.3.0, `Unite.Essentials` 1.6.0 (`Unite.Post`).
 
 ### CI
