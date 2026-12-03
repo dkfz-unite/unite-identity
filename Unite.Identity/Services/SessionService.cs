@@ -6,6 +6,9 @@ namespace Unite.Identity.Services;
 
 public class SessionService
 {
+    public const int LifetimeDays = 30;
+
+
     private readonly IdentityDbContext _dbContext;
 
 
