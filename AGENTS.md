@@ -68,7 +68,7 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
   and returns a JWT (15 minutes, `TokenHelper`).
 - `api/realm/{provider}/token?email=` returns a new JWT for a valid session
   cookie, rotates the session key and updates the user's `LastActive`, which
-  drives inactivity cleanup. Login should update it as well (Jira UND-1067).
+  drives inactivity cleanup. Login should update it as well (dkfz-unite/unite-tracking#82).
   Access-list entries start with `LastActive` at creation, so an entry not
   registered within the retention period is removed; that is intended.
 - Claims (`ClaimsHelper`): users get `NameIdentifier` (integer user ID), actor
@@ -96,8 +96,8 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 - Only the standard provider has passwords in UNITE: password change and reset
   apply to `default` users only. LDAP users authenticate against the directory
   and must already exist in UNITE (added by an administrator).
-- Password change should end the user's other sessions as reset does (Jira
-  UND-1071).
+- Password change should end the user's other sessions as reset does
+  (dkfz-unite/unite-tracking#87).
 - `RootWorker` creates the root user once on startup, always in the standard
   (`default`) provider; it never resets an existing root account's password.
   The standard provider is therefore always active and visible
@@ -105,9 +105,9 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
   make it disableable.
 - Deleting a user must remove their datasets and analyses: use
   `AccountService.Delete`, not `UserService.Delete` (the admin endpoint still
-  uses the latter, Jira UND-1068). Deletion should also remove the user's
+  uses the latter, dkfz-unite/unite-tracking#84). Deletion should also remove the user's
   project memberships (`DataUser`/`ProjectUser` in the domain database, then
-  reindex projects); not implemented yet (Jira UND-1069).
+  reindex projects); not implemented yet (dkfz-unite/unite-tracking#83).
 - `UserDataService` matches saved datasets and analyses by **email** (the
   portal stores the email as their `UserId`), while other services identify
   users by the integer ID.
@@ -124,5 +124,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).
