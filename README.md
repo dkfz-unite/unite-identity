@@ -40,7 +40,7 @@ The portal's explicit account-deletion flow also invokes the Analysis API's
 file deletion; shared analysis-directory cleanup through other deletion paths
 remains to be fully verified.
 
-Identity service is written in ASP.NET (.NET 8).
+Identity service is written in ASP.NET (.NET 11).
 
 For delegated access, see [Connect an MCP client to UNITE Search](Docs/mcp.md).
 

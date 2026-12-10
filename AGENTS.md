@@ -46,9 +46,14 @@ tasks, and `Unite.Cache` for the Mongo user data.
 
 ### Build and run
 
+All projects target .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images (Ubuntu), so local builds need the .NET 11 SDK.
+The image installs `libldap2` (OpenLDAP 2.6, loaded as `libldap.so.2`) for LDAP
+sign-in; the Debian name `libldap-2.5-0` does not exist there.
+
 ```sh
-dotnet build Unite.Identity.sln
-dotnet test Unite.Identity.sln
+dotnet build Unite.Identity.slnx
+dotnet test Unite.Identity.slnx
 dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 ```
 
@@ -114,8 +119,12 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 
 ### Shared libraries
 
-`Unite.Identity.Data` 4.4.0, `Unite.Data.Context` 12.11.0,
-`Unite.Cache` 1.3.0, `Unite.Essentials` 1.6.0 (`Unite.Post`).
+`Unite.Identity.Data` 5.0.0, `Unite.Data.Context` 13.0.0, `Unite.Cache` 2.0.0
+and `Unite.Essentials` 2.0.0 (`Unite.Post`), the .NET 11 versions.
+`OpenIddict.Server.AspNetCore` must stay on the same version as the
+`OpenIddict.EntityFrameworkCore` in `Unite.Identity.Data` (7.10.1).
+`Unite.Post` pins `System.Security.Cryptography.Pkcs` 11.0.1 because MailKit
+4.x (MimeKit) pulls in 10.0.0, which has known advisories.
 
 ### CI
 
