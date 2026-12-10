@@ -46,9 +46,14 @@ tasks, and `Unite.Cache` for the Mongo user data.
 
 ### Build and run
 
+All projects target .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images (Ubuntu), so local builds need the .NET 11 SDK.
+The image installs `libldap2` (OpenLDAP 2.6, loaded as `libldap.so.2`) for LDAP
+sign-in; the Debian name `libldap-2.5-0` does not exist there.
+
 ```sh
-dotnet build Unite.Identity.sln
-dotnet test Unite.Identity.sln
+dotnet build Unite.Identity.slnx
+dotnet test Unite.Identity.slnx
 dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 ```
 
@@ -68,7 +73,7 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
   and returns a JWT (15 minutes, `TokenHelper`).
 - `api/realm/{provider}/token?email=` returns a new JWT for a valid session
   cookie, rotates the session key and updates the user's `LastActive`, which
-  drives inactivity cleanup. Login should update it as well (Jira UND-1067).
+  drives inactivity cleanup. Login should update it as well (dkfz-unite/unite-tracking#82).
   Access-list entries start with `LastActive` at creation, so an entry not
   registered within the retention period is removed; that is intended.
 - Claims (`ClaimsHelper`): users get `NameIdentifier` (integer user ID), actor
@@ -96,8 +101,8 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 - Only the standard provider has passwords in UNITE: password change and reset
   apply to `default` users only. LDAP users authenticate against the directory
   and must already exist in UNITE (added by an administrator).
-- Password change should end the user's other sessions as reset does (Jira
-  UND-1071).
+- Password change should end the user's other sessions as reset does
+  (dkfz-unite/unite-tracking#87).
 - `RootWorker` creates the root user once on startup, always in the standard
   (`default`) provider; it never resets an existing root account's password.
   The standard provider is therefore always active and visible
@@ -105,17 +110,21 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
   make it disableable.
 - Deleting a user must remove their datasets and analyses: use
   `AccountService.Delete`, not `UserService.Delete` (the admin endpoint still
-  uses the latter, Jira UND-1068). Deletion should also remove the user's
+  uses the latter, dkfz-unite/unite-tracking#84). Deletion should also remove the user's
   project memberships (`DataUser`/`ProjectUser` in the domain database, then
-  reindex projects); not implemented yet (Jira UND-1069).
+  reindex projects); not implemented yet (dkfz-unite/unite-tracking#83).
 - `UserDataService` matches saved datasets and analyses by **email** (the
   portal stores the email as their `UserId`), while other services identify
   users by the integer ID.
 
 ### Shared libraries
 
-`Unite.Identity.Data` 4.4.0, `Unite.Data.Context` 12.11.0,
-`Unite.Cache` 1.3.0, `Unite.Essentials` 1.6.0 (`Unite.Post`).
+`Unite.Identity.Data` 5.0.0, `Unite.Data.Context` 13.0.0, `Unite.Cache` 2.0.0
+and `Unite.Essentials` 2.0.0 (`Unite.Post`), the .NET 11 versions.
+`OpenIddict.Server.AspNetCore` must stay on the same version as the
+`OpenIddict.EntityFrameworkCore` in `Unite.Identity.Data` (7.10.1).
+`Unite.Post` pins `System.Security.Cryptography.Pkcs` 11.0.1 because MailKit
+4.x (MimeKit) pulls in 10.0.0, which has known advisories.
 
 ### CI
 
@@ -124,5 +133,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).

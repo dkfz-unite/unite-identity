@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Unite.Identity.Web/Unite.Identity.Web.csproj" />
+  <Project Path="Unite.Identity/Unite.Identity.csproj" />
+  <Project Path="Unite.Post/Unite.Post.csproj" />
+  <Project Path="Unite.Tests/Unite.Tests.csproj" />
+</Solution>

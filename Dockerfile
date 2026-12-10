@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=80
 # ENV ASPNETCORE_HTTPS_PORTS=443
 EXPOSE 80
 # EXPOSE 443
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS restore
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS restore
 ARG USER
 WORKDIR /src
 COPY ["Unite.Post/Unite.Post.csproj", "Unite.Post/"]
@@ -34,7 +34,7 @@ RUN dotnet publish --no-build "Unite.Identity.Web.csproj" -c Release -o /app/pub
 FROM base AS final
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        libldap-2.5-0 \
+        libldap2 \
         libgssapi-krb5-2 \
         gss-ntlmssp \
     && rm -rf /var/lib/apt/lists/*
