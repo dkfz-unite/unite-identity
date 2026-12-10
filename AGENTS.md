@@ -119,12 +119,12 @@ dotnet run --project Unite.Identity.Web --launch-profile Unite.Identity.Web
 
 ### Shared libraries
 
-`Unite.Identity.Data` 5.0.0, `Unite.Data.Context` 13.0.0, `Unite.Cache` 2.0.0
-and `Unite.Essentials` 2.0.0 (`Unite.Post`), the .NET 11 versions.
+`Unite.Identity.Data`, `Unite.Data.Context`, `Unite.Cache` and
+`Unite.Essentials` (`Unite.Post`); the project files hold the pinned versions.
 `OpenIddict.Server.AspNetCore` must stay on the same version as the
-`OpenIddict.EntityFrameworkCore` in `Unite.Identity.Data` (7.10.1).
-`Unite.Post` pins `System.Security.Cryptography.Pkcs` 11.0.1 because MailKit
-4.x (MimeKit) pulls in 10.0.0, which has known advisories.
+`OpenIddict.EntityFrameworkCore` in `Unite.Identity.Data`.
+`Unite.Post` pins `System.Security.Cryptography.Pkcs` explicitly because
+MailKit (MimeKit) pulls in an older version with known advisories.
 
 ### CI
 
